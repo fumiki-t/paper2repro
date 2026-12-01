@@ -1,0 +1,503 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Paper2Repro detailed retrieval annotation dataset (v2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "dataset_purpose",
+    "provenance",
+    "sources",
+    "annotation_policy",
+    "claims"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "dataset_id": {
+      "type": "string"
+    },
+    "dataset_purpose": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "papers",
+        "repositories"
+      ],
+      "properties": {
+        "papers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_id",
+              "title",
+              "original_url",
+              "local_filename",
+              "pdf_sha256",
+              "pdf_page_count",
+              "page_numbering",
+              "version_note"
+            ],
+            "properties": {
+              "source_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "original_url": {
+                "type": "string"
+              },
+              "local_filename": {
+                "type": "string"
+              },
+              "pdf_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "pdf_page_count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "page_numbering": {
+                "type": "string"
+              },
+              "version_note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "repositories": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_id",
+              "url",
+              "commit_sha",
+              "indexing_revision_status",
+              "codebase_scope_note"
+            ],
+            "properties": {
+              "source_id": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "commit_sha": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "indexing_revision_status": {
+                "enum": [
+                  "not_pinned",
+                  "pinned"
+                ]
+              },
+              "codebase_scope_note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "annotation_policy": {
+      "type": "object"
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim_id",
+          "statement",
+          "dataset",
+          "metric",
+          "reported_value",
+          "category",
+          "conditions",
+          "comparison",
+          "paper_evidence",
+          "repository_source_id",
+          "repository_evidence",
+          "evidence_groups",
+          "labeling",
+          "provenance"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dataset": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "metric": {
+            "type": "string"
+          },
+          "reported_value": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "comparison": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "paper_evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "evidence_id",
+                "source_id",
+                "kind",
+                "locator",
+                "source_value",
+                "verbatim_excerpt",
+                "verification",
+                "legacy_locator"
+              ],
+              "properties": {
+                "evidence_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "table_cell",
+                    "text_quote",
+                    "figure",
+                    "appendix",
+                    "other"
+                  ]
+                },
+                "locator": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "pdf_page_1_based",
+                    "table_label",
+                    "row_label",
+                    "column_label"
+                  ],
+                  "properties": {
+                    "pdf_page_1_based": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "table_label": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "row_label": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "column_label": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "source_value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "verbatim_excerpt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "verification": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "location_checked",
+                    "value_seen_on_page",
+                    "exact_excerpt_matched",
+                    "semantic_support_human_reviewed"
+                  ],
+                  "properties": {
+                    "location_checked": {
+                      "type": "boolean"
+                    },
+                    "value_seen_on_page": {
+                      "type": "boolean"
+                    },
+                    "exact_excerpt_matched": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "semantic_support_human_reviewed": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "legacy_locator": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "repository_source_id": {
+            "type": "string"
+          },
+          "repository_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "relevance",
+                "roles",
+                "justification",
+                "evidence_spans",
+                "review_state"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Canonical POSIX relative path from pinned repository root"
+                },
+                "relevance": {
+                  "enum": [
+                    "direct",
+                    "context",
+                    "irrelevant",
+                    "uncertain"
+                  ]
+                },
+                "roles": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "model",
+                      "dataset",
+                      "preprocessing",
+                      "configuration",
+                      "training",
+                      "inference",
+                      "evaluation",
+                      "checkpoint",
+                      "environment",
+                      "documentation",
+                      "other"
+                    ]
+                  }
+                },
+                "justification": {
+                  "type": "string"
+                },
+                "evidence_spans": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "source_excerpt",
+                      "start_line",
+                      "end_line",
+                      "verification_status"
+                    ],
+                    "properties": {
+                      "source_excerpt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "start_line": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1
+                      },
+                      "end_line": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1
+                      },
+                      "verification_status": {
+                        "enum": [
+                          "pending",
+                          "exact_match",
+                          "unverified",
+                          "not_applicable"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "review_state": {
+                  "enum": [
+                    "not_reviewed",
+                    "approved",
+                    "rejected",
+                    "needs_review"
+                  ]
+                },
+                "annotator": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "reviewer": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "notes": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "evidence_groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "group_id",
+                "description",
+                "logic",
+                "candidate_paths"
+              ],
+              "properties": {
+                "group_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "logic": {
+                  "enum": [
+                    "all",
+                    "any"
+                  ]
+                },
+                "candidate_paths": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "labeling": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "coverage_assessment",
+              "completeness_reviewed",
+              "reviewer",
+              "reviewed_at"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started",
+                  "in_progress",
+                  "needs_review",
+                  "complete"
+                ]
+              },
+              "coverage_assessment": {
+                "enum": [
+                  "unassessed",
+                  "partial",
+                  "complete",
+                  "uncertain"
+                ]
+              },
+              "completeness_reviewed": {
+                "type": "boolean"
+              },
+              "reviewer": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reviewed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "provenance": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}
