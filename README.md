@@ -102,6 +102,11 @@ Precision@k, MRR@k, label coverage, and separate loading / retrieval timings for
 both methods. The bundled synthetic fixture checks evaluator behavior and is
 not a research benchmark.
 
+The v2 annotation converter checks pinned local sources and records a decision
+for each claim before exporting eligible file labels to this evaluator. The
+SoccerMaster sample has 19 claims awaiting repository labels.
+[Japanese review and export guide](docs/ANNOTATION_V2_JA.md)
+
 ## Example report layout
 
 The following is a **schematic** excerpt; bracketed values are placeholders, not measured results.
