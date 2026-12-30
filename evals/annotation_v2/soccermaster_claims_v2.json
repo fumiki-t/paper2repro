@@ -1,0 +1,1223 @@
+{
+  "schema_version": 2,
+  "dataset_id": "soccermaster-claims-v2",
+  "dataset_purpose": "claim grounding and future repository-file retrieval evaluation; not retrieval gold",
+  "provenance": {
+    "based_on": "soccermaster_claim_candidates_v1.json",
+    "method": "non-destructive v1 migration; source-table/page corrections against provided PDF",
+    "claim_review_level": "AI-assisted table cross-check; no independent human sign-off",
+    "repository_relevance_review_level": "not_started",
+    "notes": [
+      "PDF page numbers are one-based file page indices for the SHA-256 pinned copy below.",
+      "Earlier v1 PDF page and table locators do not apply to this PDF; see legacy_locator for the original values.",
+      "Table-cell source_value and location have been matched to the uploaded PDF; this does not verify experiment reproduction.",
+      "File relevance is not yet annotated; empty repository_evidence never means no relevant files exist.",
+      "A single claim can have several paper_evidence items and many repository_evidence items."
+    ]
+  },
+  "sources": {
+    "papers": [
+      {
+        "source_id": "soccermaster_uploaded_pdf",
+        "title": "SoccerMaster: A Vision Foundation Model for Soccer Understanding",
+        "original_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_SoccerMaster_A_Vision_Foundation_Model_for_Soccer_Understanding_CVPR_2026_paper.pdf",
+        "local_filename": "soccermaster.pdf",
+        "pdf_sha256": "2a5c25de02eecf7b709a9f371c21f12ade6a5913d08a7b8ed806fed25b3970bd",
+        "pdf_page_count": 24,
+        "page_numbering": "pdf_page_1_based_from_1",
+        "version_note": "SHA-256 pinned attached PDF, not presumed interchangeable with earlier run PDF"
+      }
+    ],
+    "repositories": [
+      {
+        "source_id": "soccermaster_official_repo_candidate",
+        "url": "https://github.com/haolinyang-hlyang/SoccerMaster",
+        "commit_sha": null,
+        "indexing_revision_status": "not_pinned",
+        "codebase_scope_note": "Repository root versus embedded subprojects must be resolved before labeling"
+      }
+    ]
+  },
+  "annotation_policy": {
+    "relevance_grades": [
+      "direct",
+      "context",
+      "irrelevant",
+      "uncertain"
+    ],
+    "review_states": [
+      "not_reviewed",
+      "approved",
+      "rejected",
+      "needs_review"
+    ],
+    "repo_roles": [
+      "model",
+      "dataset",
+      "preprocessing",
+      "configuration",
+      "training",
+      "inference",
+      "evaluation",
+      "checkpoint",
+      "environment",
+      "documentation",
+      "other"
+    ],
+    "evidence_relation_rule": "A file may support multiple claims, roles and spans; a claim may require multiple files or alternative implementations. No current candidate is treated as gold.",
+    "not_judged_policy": "Not-yet-judged files must not be assumed irrelevant when interpreting precision; skip unready claims in downstream evaluation export.",
+    "release_policy": "Do not export as gold without explicit human review and repository revision pinning."
+  },
+  "claims": [
+    {
+      "claim_id": "SM01",
+      "statement": "The SoccerFactory annotation pipeline obtains 64.1 GS-HOTA on the SoccerNet-GSR test set.",
+      "dataset": "SoccerNet-GSR test set",
+      "metric": "GS-HOTA",
+      "reported_value": "64.1",
+      "category": "SoccerFactory quality",
+      "conditions": null,
+      "comparison": {
+        "method": "KIST-GSR",
+        "value": "61.5"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM01-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 5,
+            "table_label": "Table 1",
+            "row_label": "Ours",
+            "column_label": "GS-HOTA"
+          },
+          "source_value": "64.1",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 1",
+            "printed_page": 21552,
+            "pdf_page_1_based": 4,
+            "row": "Ours (SoccerFactory pipeline)",
+            "metric_column": "GS-HOTA"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [
+          1
+        ],
+        "prior_review_note": "GS-AssA is 79.9, below Playbox & MIXI at 81.6; do not claim all metrics are best.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM02",
+      "statement": "SoccerMaster obtains 91.5 AP@50 on athlete detection and identification in the pretraining-task evaluation.",
+      "dataset": null,
+      "metric": "AP@50",
+      "reported_value": "91.5",
+      "category": "pretraining tasks",
+      "conditions": null,
+      "comparison": {
+        "method": "SigLIP 2 + SoccerFactory Data",
+        "value": "72.3"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM02-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 8,
+            "table_label": "Table 3",
+            "row_label": "Ours",
+            "column_label": "Athlete Detection and Identification / AP@50"
+          },
+          "source_value": "91.5",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 3",
+            "printed_page": 21555,
+            "pdf_page_1_based": 7,
+            "row": "Ours",
+            "metric_column": "AP@50"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [
+          2
+        ],
+        "prior_review_note": "Comparison uses frozen baseline encoders and trained task heads; the table does not name one single test dataset.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM03",
+      "statement": "SoccerMaster obtains 49.5 mAP on athlete detection and identification in the pretraining-task evaluation.",
+      "dataset": null,
+      "metric": "mAP",
+      "reported_value": "49.5",
+      "category": "pretraining tasks",
+      "conditions": null,
+      "comparison": {
+        "method": "SigLIP 2 + SoccerFactory Data",
+        "value": "32.0"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM03-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 8,
+            "table_label": "Table 3",
+            "row_label": "Ours",
+            "column_label": "Athlete Detection and Identification / mAP"
+          },
+          "source_value": "49.5",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 3",
+            "printed_page": 21555,
+            "pdf_page_1_based": 7,
+            "row": "Ours",
+            "metric_column": "mAP"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [
+          2
+        ],
+        "prior_review_note": "Split from original Claim 2 so one primary metric is used per claim.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM04",
+      "statement": "SoccerMaster obtains 79.7 jersey-number classification accuracy in the pretraining-task evaluation.",
+      "dataset": null,
+      "metric": "jersey number accuracy",
+      "reported_value": "79.7",
+      "category": "pretraining tasks",
+      "conditions": null,
+      "comparison": null,
+      "paper_evidence": [
+        {
+          "evidence_id": "SM04-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 8,
+            "table_label": "Table 3",
+            "row_label": "Ours",
+            "column_label": "Athlete Detection and Identification / jersey number (jn)"
+          },
+          "source_value": "79.7",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 3",
+            "printed_page": 21555,
+            "pdf_page_1_based": 7,
+            "row": "Ours",
+            "metric_column": "jersey number accuracy"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [],
+        "prior_review_note": "Additional task underrepresented in the original 9-claim set.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM05",
+      "statement": "SoccerMaster obtains 99.1 role classification accuracy in the pretraining-task evaluation.",
+      "dataset": null,
+      "metric": "role accuracy",
+      "reported_value": "99.1",
+      "category": "pretraining tasks",
+      "conditions": null,
+      "comparison": null,
+      "paper_evidence": [
+        {
+          "evidence_id": "SM05-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 8,
+            "table_label": "Table 3",
+            "row_label": "Ours",
+            "column_label": "Athlete Detection and Identification / role"
+          },
+          "source_value": "99.1",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 3",
+            "printed_page": 21555,
+            "pdf_page_1_based": 7,
+            "row": "Ours",
+            "metric_column": "role accuracy"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [],
+        "prior_review_note": "Additional task underrepresented in the original 9-claim set.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM06",
+      "statement": "SoccerMaster obtains 95.3 accuracy on the keypoint-detection pretraining task.",
+      "dataset": null,
+      "metric": "keypoints accuracy",
+      "reported_value": "95.3",
+      "category": "pretraining tasks",
+      "conditions": null,
+      "comparison": null,
+      "paper_evidence": [
+        {
+          "evidence_id": "SM06-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 8,
+            "table_label": "Table 3",
+            "row_label": "Ours",
+            "column_label": "Keypoints Detection / accuracy"
+          },
+          "source_value": "95.3",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 3",
+            "printed_page": 21555,
+            "pdf_page_1_based": 7,
+            "row": "Ours",
+            "metric_column": "keypoints accuracy"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [],
+        "prior_review_note": "Accuracy column, not precision or recall.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM07",
+      "statement": "SoccerMaster obtains 95.7 accuracy on the line-detection pretraining task.",
+      "dataset": null,
+      "metric": "lines accuracy",
+      "reported_value": "95.7",
+      "category": "pretraining tasks",
+      "conditions": null,
+      "comparison": null,
+      "paper_evidence": [
+        {
+          "evidence_id": "SM07-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 8,
+            "table_label": "Table 3",
+            "row_label": "Ours",
+            "column_label": "Lines Detection / accuracy"
+          },
+          "source_value": "95.7",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 3",
+            "printed_page": 21555,
+            "pdf_page_1_based": 7,
+            "row": "Ours",
+            "metric_column": "lines accuracy"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [],
+        "prior_review_note": "Accuracy column, not precision or recall.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM08",
+      "statement": "SoccerMaster obtains 77.2 event-classification accuracy in the pretraining-task evaluation.",
+      "dataset": null,
+      "metric": "event classification accuracy",
+      "reported_value": "77.2",
+      "category": "pretraining tasks",
+      "conditions": null,
+      "comparison": {
+        "method": "MatchVision + SoccerFactory Data",
+        "value": "65.3"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM08-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 8,
+            "table_label": "Table 3",
+            "row_label": "Ours",
+            "column_label": "Event Classification / accuracy"
+          },
+          "source_value": "77.2",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 3",
+            "printed_page": 21555,
+            "pdf_page_1_based": 7,
+            "row": "Ours",
+            "metric_column": "event classification accuracy"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [
+          3
+        ],
+        "prior_review_note": "Avoid asserting a specific held-out event dataset not given in the table.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM09",
+      "statement": "SoccerMaster obtains 39.0 top-1 accuracy on the vision-language alignment/retrieval task, evaluated within batches of 48.",
+      "dataset": null,
+      "metric": "alignment top-1 accuracy",
+      "reported_value": "39.0",
+      "category": "pretraining tasks",
+      "conditions": null,
+      "comparison": {
+        "method": "MatchVision + SoccerFactory Data",
+        "value": "4.0"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM09-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 8,
+            "table_label": "Table 3",
+            "row_label": "Ours",
+            "column_label": "Alignment / top-1"
+          },
+          "source_value": "39.0",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 3",
+            "printed_page": 21555,
+            "pdf_page_1_based": 7,
+            "row": "Ours",
+            "metric_column": "alignment top-1 accuracy"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [
+          4
+        ],
+        "prior_review_note": "The score is batch-48 retrieval, not generic full-dataset retrieval.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM10",
+      "statement": "Zero-shot SoccerMaster obtains 70.1 final score on SN22-test-center camera calibration at 512x512 resolution.",
+      "dataset": "SN22-test-center",
+      "metric": "FS",
+      "reported_value": "70.1",
+      "category": "camera calibration",
+      "conditions": "zero-shot, 512x512",
+      "comparison": {
+        "method": "PnlCalib at 512x512",
+        "value": "67.6"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM10-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 8,
+            "table_label": "Table 4",
+            "row_label": "Ours* (zero-shot / SN22)",
+            "column_label": "SN22-test-center / FS"
+          },
+          "source_value": "70.1",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 4",
+            "printed_page": 21555,
+            "pdf_page_1_based": 7,
+            "row": "Ours",
+            "metric_column": "FS"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [],
+        "prior_review_note": "Zero-shot; separate from fine-tuned setting.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM11",
+      "statement": "Fine-tuned SoccerMaster obtains 75.8 final score on SN22-test-center camera calibration at 512x512 resolution.",
+      "dataset": "SN22-test-center",
+      "metric": "FS",
+      "reported_value": "75.8",
+      "category": "camera calibration",
+      "conditions": "fine-tuned, 512x512",
+      "comparison": {
+        "method": "PnlCalib at 512x512",
+        "value": "67.6"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM11-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 8,
+            "table_label": "Table 4",
+            "row_label": "Ours† (fine-tuned / SN22)",
+            "column_label": "SN22-test-center / FS"
+          },
+          "source_value": "75.8",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 4",
+            "printed_page": 21555,
+            "pdf_page_1_based": 7,
+            "row": "Ours",
+            "metric_column": "FS"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [
+          5
+        ],
+        "prior_review_note": "Original Claim 5 is correct, with resolution-matched comparison.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM12",
+      "statement": "Zero-shot SoccerMaster obtains 44.8 final score on SN23-test camera calibration at 512x512 resolution.",
+      "dataset": "SN23-test",
+      "metric": "FS",
+      "reported_value": "44.8",
+      "category": "camera calibration",
+      "conditions": "zero-shot, 512x512",
+      "comparison": {
+        "method": "PnlCalib at 512x512",
+        "value": "51.8"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM12-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 8,
+            "table_label": "Table 4",
+            "row_label": "Ours* (zero-shot / SN23)",
+            "column_label": "SN23-test / FS"
+          },
+          "source_value": "44.8",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 4",
+            "printed_page": 21555,
+            "pdf_page_1_based": 7,
+            "row": "Ours",
+            "metric_column": "FS"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [],
+        "prior_review_note": "This is lower than the resolution-matched PnlCalib baseline; a useful non-winning case.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM13",
+      "statement": "Fine-tuned SoccerMaster obtains 56.2 final score on SN23-test camera calibration at 512x512 resolution.",
+      "dataset": "SN23-test",
+      "metric": "FS",
+      "reported_value": "56.2",
+      "category": "camera calibration",
+      "conditions": "fine-tuned, 512x512",
+      "comparison": {
+        "method": "PnlCalib at 512x512",
+        "value": "51.8"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM13-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 8,
+            "table_label": "Table 4",
+            "row_label": "Ours† (fine-tuned / SN23)",
+            "column_label": "SN23-test / FS"
+          },
+          "source_value": "56.2",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 4",
+            "printed_page": 21555,
+            "pdf_page_1_based": 7,
+            "row": "Ours",
+            "metric_column": "FS"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [
+          6
+        ],
+        "prior_review_note": "Do not compare directly with PnlCalib at 960x540 as if conditions were identical.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM14",
+      "statement": "SoccerMaster adapted using MOTIP obtains 59.1 HOTA on the SoccerNet-tracking benchmark.",
+      "dataset": "SoccerNet-tracking benchmark",
+      "metric": "HOTA",
+      "reported_value": "59.1",
+      "category": "multiple object tracking",
+      "conditions": null,
+      "comparison": {
+        "method": "YOLOv8+PRTReID",
+        "value": "59.8"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM14-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 8,
+            "table_label": "Table 5",
+            "row_label": "Ours+MOTIP",
+            "column_label": "HOTA"
+          },
+          "source_value": "59.1",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 6",
+            "printed_page": 21556,
+            "pdf_page_1_based": 8,
+            "row": "Ours",
+            "metric_column": "HOTA"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [
+          7
+        ],
+        "prior_review_note": "HOTA is below 59.8, though the approach is described as end-to-end and competitive.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM15",
+      "statement": "SoccerMaster obtains 38.6 CIDEr on commentary generation evaluated with SN-Caption-test-align after fine-tuning on MatchTime.",
+      "dataset": "SN-Caption-test-align",
+      "metric": "CIDEr",
+      "reported_value": "38.6",
+      "category": "commentary generation",
+      "conditions": "fine-tuned on MatchTime",
+      "comparison": {
+        "method": "MatchVision",
+        "value": "35.7"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM15-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 8,
+            "table_label": "Table 6",
+            "row_label": "Ours",
+            "column_label": "CIDEr"
+          },
+          "source_value": "38.6",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 7",
+            "printed_page": 21556,
+            "pdf_page_1_based": 8,
+            "row": "Ours",
+            "metric_column": "CIDEr"
+          }
+        },
+        {
+          "evidence_id": "SM15-P2",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "text_quote",
+          "locator": {
+            "pdf_page_1_based": 9,
+            "table_label": null,
+            "row_label": null,
+            "column_label": null
+          },
+          "source_value": null,
+          "verbatim_excerpt": "CIDEr (38.6)",
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": true,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": null
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [
+          8
+        ],
+        "prior_review_note": "Distinguish the fine-tuning dataset (MatchTime) from evaluation data (SN-Caption-test-align).",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM16",
+      "statement": "Adding SoccerFactory-generated data improves compact-model athlete-detection AP@50 from 77.7 to 82.0.",
+      "dataset": null,
+      "metric": "AP@50",
+      "reported_value": "82.0",
+      "category": "SoccerFactory data ablation",
+      "conditions": "compact 224x224 model",
+      "comparison": {
+        "method": "compact model without SoccerFactory Data",
+        "value": "77.7"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM16-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 9,
+            "table_label": "Table 7",
+            "row_label": "SoccerFactory Data ✓ (compact model)",
+            "column_label": "Athlete Detection and Identification / AP@50"
+          },
+          "source_value": "82.0",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 5",
+            "printed_page": 21556,
+            "pdf_page_1_based": 8,
+            "row": "Ours",
+            "metric_column": "AP@50"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [],
+        "prior_review_note": "Same compact-model ablation setup; improvement +4.3 points.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM17",
+      "statement": "Adding SoccerFactory-generated data improves compact-model athlete-detection mAP from 30.2 to 37.5.",
+      "dataset": null,
+      "metric": "mAP",
+      "reported_value": "37.5",
+      "category": "SoccerFactory data ablation",
+      "conditions": "compact 224x224 model",
+      "comparison": {
+        "method": "compact model without SoccerFactory Data",
+        "value": "30.2"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM17-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 9,
+            "table_label": "Table 7",
+            "row_label": "SoccerFactory Data ✓ (compact model)",
+            "column_label": "Athlete Detection and Identification / mAP"
+          },
+          "source_value": "37.5",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 5",
+            "printed_page": 21556,
+            "pdf_page_1_based": 8,
+            "row": "Ours",
+            "metric_column": "mAP"
+          }
+        },
+        {
+          "evidence_id": "SM17-P2",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "text_quote",
+          "locator": {
+            "pdf_page_1_based": 9,
+            "table_label": null,
+            "row_label": null,
+            "column_label": null
+          },
+          "source_value": null,
+          "verbatim_excerpt": "mAP (37.5 vs. 30.2)",
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": true,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": null
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [
+          9
+        ],
+        "prior_review_note": "Same compact-model ablation setup; improvement +7.3 points.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM18",
+      "statement": "Adding SoccerFactory-generated data improves compact-model alignment top-1 accuracy from 35.0 to 36.8.",
+      "dataset": null,
+      "metric": "alignment top-1 accuracy",
+      "reported_value": "36.8",
+      "category": "SoccerFactory data ablation",
+      "conditions": "compact 224x224 model",
+      "comparison": {
+        "method": "compact model without SoccerFactory Data",
+        "value": "35.0"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM18-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 9,
+            "table_label": "Table 7",
+            "row_label": "SoccerFactory Data ✓ (compact model)",
+            "column_label": "Alignment / top-1"
+          },
+          "source_value": "36.8",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 5",
+            "printed_page": 21556,
+            "pdf_page_1_based": 8,
+            "row": "Ours",
+            "metric_column": "alignment top-1 accuracy"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [],
+        "prior_review_note": "Positive change +1.8 points.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    },
+    {
+      "claim_id": "SM19",
+      "statement": "With SoccerFactory-generated data, compact-model event classification accuracy is 70.5 compared with 71.6 without that data.",
+      "dataset": null,
+      "metric": "event classification accuracy",
+      "reported_value": "70.5",
+      "category": "SoccerFactory data ablation",
+      "conditions": "compact 224x224 model",
+      "comparison": {
+        "method": "compact model without SoccerFactory Data",
+        "value": "71.6"
+      },
+      "paper_evidence": [
+        {
+          "evidence_id": "SM19-P1",
+          "source_id": "soccermaster_uploaded_pdf",
+          "kind": "table_cell",
+          "locator": {
+            "pdf_page_1_based": 9,
+            "table_label": "Table 7",
+            "row_label": "SoccerFactory Data ✓ (compact model)",
+            "column_label": "Event Classification / accuracy"
+          },
+          "source_value": "70.5",
+          "verbatim_excerpt": null,
+          "verification": {
+            "location_checked": true,
+            "value_seen_on_page": true,
+            "exact_excerpt_matched": null,
+            "semantic_support_human_reviewed": false
+          },
+          "legacy_locator": {
+            "source_id": "soccermaster_cvpr2026_main",
+            "table": "Table 5",
+            "printed_page": 21556,
+            "pdf_page_1_based": 8,
+            "row": "Ours",
+            "metric_column": "event classification accuracy"
+          }
+        }
+      ],
+      "repository_source_id": "soccermaster_official_repo_candidate",
+      "repository_evidence": [],
+      "evidence_groups": [],
+      "labeling": {
+        "status": "not_started",
+        "coverage_assessment": "unassessed",
+        "completeness_reviewed": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "provenance": {
+        "original_gemini_claim_indices": [],
+        "prior_review_note": "Negative effect of -1.1 points; valuable to avoid confirmation bias in claim selection.",
+        "original_ai_review_status": "checked_in_original_table_by_assistant",
+        "migration_note": "Corrected table ID, row ID, and PDF page against uploaded source; primary metric/value otherwise carried forward"
+      }
+    }
+  ]
+}
